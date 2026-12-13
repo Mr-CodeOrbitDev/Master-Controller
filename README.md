@@ -13,7 +13,14 @@ One place to open, watch and audit every app and website you run, including the 
 - **Connected Apps > App List > app**: tabs **Permission Dashboard** and **Screen View** (phone-style permission screen).
 - **App Register**: Upload (logo, optional AndroidManifest.xml or JSON), Permissions, API & App ID Connect.
 
-## Connect an app (App ID + API key)
+## Auto-connect an Android app (one tap)
+After **App Register** (or on any app page) use **Auto-connect Android source code**:
+choose your Android project as a .zip and tap **Connect source code**. It adds `MasterController.kt` (or `.java`),
+calls it from the launcher activity, adds the INTERNET permission and downloads a new .zip.
+Everything runs in your browser. A new API key is created when used on an existing app (the old key stops working).
+Do not publish that zip in a public repo, it contains the API key.
+
+## Connect an app manually (App ID + API key)
 Registering an app gives you an App ID and an API key (shown once). The app reports its permissions:
 
     curl -X POST https://YOUR-MASTERSTACK/api/report \

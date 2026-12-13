@@ -8,6 +8,7 @@ import { UploadCloud, ShieldCheck, Plug, Check, Copy, ImagePlus, FileCode2 } fro
 import { registerApp } from "@/app/actions";
 import { CATALOG, parseManifest } from "@/lib/permissions";
 import PermIcon from "./PermIcon";
+import ConnectSource from "./ConnectSource";
 
 const STEPS = [
   { label: "Upload", Icon: UploadCloud },
@@ -99,6 +100,7 @@ export default function RegisterWizard() {
           <p className="mb-1 text-sm text-ink/70">Test it from a terminal</p>
           <pre className="overflow-x-auto rounded-xl bg-ink p-3 text-xs leading-relaxed text-paper">{curl}</pre>
         </div>
+        <ConnectSource appId={appId} apiKey={apiKey} />
         <div className="flex gap-2">
           <Link href={`/apps/${id}`} className="btn-primary">View app</Link>
           <Link href="/apps" className="btn-ghost">All apps</Link>

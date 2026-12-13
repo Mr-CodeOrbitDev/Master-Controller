@@ -6,6 +6,7 @@ import { removeApp } from "@/app/actions";
 import { Live, Rise } from "@/components/motion";
 import AppLogo from "@/components/AppLogo";
 import AppTabs from "@/components/AppTabs";
+import ConnectSource from "@/components/ConnectSource";
 
 export const dynamic = "force-dynamic";
 
@@ -55,6 +56,10 @@ export default async function AppDetail({ params }: { params: { id: string } }) 
       </Rise>
 
       <Rise i={2} className="mt-6">
+        <ConnectSource dbId={app.id} appId={app.app_id ?? undefined} />
+      </Rise>
+
+      <Rise i={3} className="mt-6">
         <AppTabs name={app.name} logo={app.logo} perms={app.permissions ?? []} />
       </Rise>
     </>

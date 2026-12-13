@@ -94,3 +94,21 @@ export async function removeApp(fd: FormData) {
   revalidatePath("/onestack");
   redirect(val(fd, "back") === "/onestack" ? "/onestack" : "/apps");
 }
+
+// Creates a fresh API key for an existing app (the old key stops working). Used by "Auto-connect".
+export async function rotateKey(id: string): Promise<{ error: string } | { appId: string; apiKey: string }> {
+  await guard();
+  if (!id) return { error: "Missing app." };
+  const client = db();
+  const { data } = await client.from("apps").select("id, app_id").eq("id", id).maybeSingle();
+  if (!data) return { error: "App not found." };
+  const appId: string = data.app_id || "msa_" + randomBytes(6).toString("hex");
+  const apiKey = "msk_" + randomBytes(24).toString("hex");
+  const { error } = await client
+    .from("apps")
+    .update({ app_id: appId, api_key_hash: createHash("sha256").update(apiKey).digest("hex") })
+    .eq("id", id);
+  if (error) return { error: error.message };
+  revalidatePath(`/apps/${id}`);
+  return { appId, apiKey };
+}
