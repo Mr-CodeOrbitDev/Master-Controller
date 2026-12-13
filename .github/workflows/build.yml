@@ -1,0 +1,31 @@
+name: Build Master Controller
+
+# Shows a "Run workflow" button in GitHub: Actions tab > Build Master Controller
+on:
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: Node.js version
+        required: false
+        default: "20"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: master-controller-build
+          include-hidden-files: true
+          path: |
+            .next
+            public
+            package.json

@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply font-body text-ink antialiased;
+  background:
+    radial-gradient(900px 520px at 8% -10%, #dde2ff 0, transparent 60%),
+    radial-gradient(760px 520px at 100% 8%, #ffe8c7 0, transparent 55%),
+    #eef1fa;
+  background-attachment: fixed;
+}
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+:focus-visible {
+  outline: 2px solid #3a3fd6;
+  outline-offset: 2px;
+}
+a, button, summary {
+  transition: transform 0.12s ease, background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+button:not(:disabled):active, a:active, summary:active {
+  transform: scale(0.95);
+}
+
+/* Big logo watermark behind everything */
+.watermark {
+  position: fixed;
+  inset: 0;
+  background: url("/logo.svg") center / min(82vmin, 900px) no-repeat;
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 14s ease-in-out infinite;
+}
+@media (min-width: 768px) {
+  .watermark { left: 16rem; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* Live status dot with a pulsing ring */
+.dot {
+  position: relative;
+  display: inline-block;
+  height: 0.55rem;
+  width: 0.55rem;
+  flex: none;
+  border-radius: 9999px;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ring 1.8s ease-out infinite;
+}
+
+.glass {
+  @apply border border-white/80 bg-white/70 backdrop-blur-xl;
+  box-shadow: 0 10px 34px rgba(40, 50, 130, 0.09);
+}
+.press:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(40, 50, 130, 0.16);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium; }
+  .btn-primary { @apply btn bg-brand text-white shadow-lg shadow-brand/30 hover:bg-brand/90; }
+  .btn-ghost { @apply btn border border-line bg-white/80 text-ink hover:border-ink/40; }
+  .btn-danger { @apply btn bg-bad text-white hover:bg-bad/90; }
+  .field { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
